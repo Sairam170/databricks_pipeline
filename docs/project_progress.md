@@ -130,10 +130,3 @@ Each exercise should explain:
 
 Avoid introducing advanced abstractions before the underlying concepts are understood.
 
-6. Learn practical Spark performance optimization.
-
-## 7. Current Next Task
-
-Perform a structured final review of the existing pipeline without repeating completed exercises or introducing unnecessary complexity.
-
-**Project status: In progress.**
