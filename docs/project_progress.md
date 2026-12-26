@@ -2,82 +2,134 @@
 
 ## 1. Project Objective
 
-Build an end-to-end retail orders data engineering pipeline using Databricks, PySpark and Delta Lake.
+Build an end-to-end retail data engineering pipeline using Databricks, PySpark and Delta Lake.
 
-The pipeline processes retail order data through Bronze, Silver and Gold layers.
+The project covers ETL development, data quality, incremental processing, reliability, reconciliation, audit logging and production-oriented engineering concepts.
 
-## 2. Architecture
+## 2. Dataset Information
 
-Source Data → Bronze → Silver → Gold
+| Attribute | Details |
+|---|---|
+| Source | Retail orders CSV |
+| Original records | 100,000 |
+| Columns | 12 |
+| Source date range | 2026-01-01 to 2026-06-30 |
+| Original Silver records | 100,000 |
+| Silver records after incremental demonstration | 105,000 |
+| Gold records | 20 |
 
-Supporting components:
-- Data quality validation
-- Incremental loading
-- Delta MERGE
-- Deduplication
-- Audit logging
-- Execution timing
-- Failure handling
+## 3. Main Pipeline Progress
 
-## 3. Main Pipeline Tables
+| Notebook | Work completed | Status |
+|---|---|---|
+| 01_bronze_ingestion | CSV ingestion and Delta Bronze creation | Completed |
+| 02_data_quality_and_silver | Null, duplicate and invalid-record checks; Silver creation | Completed |
+| 03_incremental_loading | Simulated batch, overlap check, Delta MERGE and idempotency demonstration | Completed |
+| 04_gold_aggregations | Completed-order filtering, revenue calculations and product aggregation | Completed |
+| 05_reconciliation_and_record_tracing | Silver–Gold reconciliation and individual order tracing | Completed |
+| 06_audit_logging | Audit schema inspection, manual record creation, append and verification | Completed |
+
+## 4. Key Validation Results
+
+### Data Quality
+- Original source records: 100,000.
+- Null values: 0.
+- Duplicate order IDs: 0.
+- Invalid records: 0.
+- Original Silver records: 100,000.
+
+### Incremental Loading
+- Simulated additional records: 5,000.
+- Final Silver records: 105,000.
+- Unique order IDs: 105,000.
+- Duplicate records after MERGE: 0.
+- Repeated MERGE did not increase the record count.
+
+**Important:** The 5,000 additional records were generated from existing Silver records with modified IDs. They are simulated records, not genuine new transactions.
+
+### Gold Aggregation
+
+Completed-order metrics:
+
+| Metric | Value |
+|---|---:|
+| Units sold | 295,125 |
+| Gross revenue | 3,209,125,000 |
+| Total discount | 322,221,865 |
+| Net revenue | 2,886,903,135 |
+
+### Reconciliation
+- Independently recalculated Silver metrics matched Gold metrics.
+- Net revenue difference: 0.
+- Individual order tracing demonstrated from Bronze to Silver and its contribution to Gold.
+
+### Audit Logging
+- Existing audit table inspected.
+- Successful and failed execution records examined.
+- One manual demonstration record appended and verified.
+- Duplicate insertion caused by running append twice was identified and cleaned up.
+
+**Limitation:** Audit logging is demonstrated manually. Automatic logging integrated into all pipeline stages is not yet implemented.
+
+## 5. Main Delta Tables
 
 | Table | Purpose |
 |---|---|
-| bronze_orders_v2 | Raw ingested orders |
-| silver_orders_v2 | Cleaned and processed orders |
-| gold_product_revenue_v2 | Product-level revenue aggregation |
-| retail_pipeline_audit_v2 | Pipeline execution audit records |
+| bronze_orders_v2 | Raw ingested data |
+| silver_orders_v2 | Validated and incrementally loaded data |
+| gold_product_revenue_v2 | Product-level revenue |
+| retail_pipeline_audit_v2 | Pipeline execution history |
 
-## 4. Implementation Status
+All main tables are in `workspace.default`.
 
-### Completed
-- Source ingestion
-- Bronze layer
-- Silver transformations
-- Gold aggregations
-- Data quality validation
-- Incremental loading
-- Delta MERGE
-- Deduplication
-- Silver–Gold reconciliation
-- Execution timing
+## 6. Separate Experiments
 
-### Implemented / Verified
-- Audit logging
-- Manual audit record creation and write
+- Deduplication and CDC
+- Schema evolution
+- Error handling
+- Retry and recovery
 
-### Demonstrated / Needs Further Validation
-- Retry mechanism
-- Failure tracking and recovery
-- Integration of retry mechanism with actual pipeline stages
+These are learning experiments, not all integrated into the main pipeline.
 
-### Pending
-- Final end-to-end validation
-- Final documentation
-- Project completion review
+## 7. Remaining Work
 
-## 5. Important Dataset Metrics
+### Phase 3 — Production Engineering
+- [ ] Automatic audit logging integration.
+- [ ] Pipeline monitoring and logging.
+- [ ] Orchestration.
+- [ ] Automated retry and recovery integration.
 
-Current established Silver dataset:
-- Total records: 105,000
-- Unique order IDs: 105,000
-- Duplicate records: 0
+### Phase 4 — Advanced Databricks
+- [ ] Delta Time Travel.
+- [ ] Change Data Feed.
+- [ ] MERGE and CDC in a realistic source-arrival scenario.
+- [ ] Slowly Changing Dimensions (SCD Type 1 and Type 2).
+- [ ] Spark performance engineering.
+- [ ] Partitioning and shuffle reduction.
+- [ ] Broadcast joins.
+- [ ] Caching and persistence.
+- [ ] Data skew and file optimization.
+- [ ] Query plans and Spark UI analysis.
 
-Silver–Gold reconciliation:
-- Units sold: 289,800
-- Gross revenue: 3,138,450,000
-- Discount: 315,143,063
-- Net revenue: 2,823,306,937
+### Phase 5 — Interview Preparation
+- [ ] Explain the complete pipeline architecture.
+- [ ] Explain design decisions and trade-offs.
+- [ ] Practice PySpark and SQL interview questions.
+- [ ] Prepare project-based interview scenarios.
 
-All four reconciliation metrics matched.
+## 8. Learning Approach
 
-## 6. Learning Roadmap
+The project is being developed through small, practical steps.
 
-1. Complete and validate the existing pipeline.
-2. Review reliability components.
-3. Document the final architecture.
-4. Complete the project.
-5. Start a second, better-structured data engineering project.
+Each exercise should explain:
+1. What we are doing.
+2. Why we are doing it.
+3. What the code does.
+4. What output we expect.
+5. How to verify the result.
+
+Avoid introducing advanced abstractions before the underlying concepts are understood.
+
 6. Learn practical Spark performance optimization.
 
 ## 7. Current Next Task
