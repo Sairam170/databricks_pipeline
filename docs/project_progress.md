@@ -130,3 +130,28 @@ Each exercise should explain:
 
 Avoid introducing advanced abstractions before the underlying concepts are understood.
 
+## Spark Performance Engineering
+
+**Status: Learning milestone completed**
+
+Completed practical learning and experiments on:
+
+- Spark transformations, actions, and lazy evaluation
+- Physical execution plans and column pruning
+- Partitions, repartitioning, and shuffles
+- Broadcast hash joins and sort-merge joins
+- Caching and persistence
+- Data skew and salting
+- Delta file sizing and compaction concepts
+- Photon execution plan observations
+- Practical optimization experiments and runtime comparisons
+
+**Key experimental findings:**
+- Column pruning reduced the columns read from 12 to 4 while preserving the revenue result.
+- Unnecessary repartitioning increased average execution time from 0.473 to 0.615 seconds in our three-run experiment.
+- Salting reduced the concentration of records associated with a hot key.
+
+Detailed findings: `docs/spark_performance_engineering.md`
+
+**Future learning:** Production-scale benchmarking and advanced Spark optimization.
+
